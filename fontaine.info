@@ -20,7 +20,7 @@ START-INFO-DIR-ENTRY
 END-INFO-DIR-ENTRY
 
 
-File: fontaine.info,  Node: Top,  Next: Overview,  Up: (dir)
+File: fontaine.info,  Node: Top,  Next: Installation,  Up: (dir)
 
 fontaine.el: Set font configurations using presets
 **************************************************
@@ -61,19 +61,14 @@ as such.
 
 * Menu:
 
-* Overview::
 * Installation::
 * Sample configuration::
+* Overview::
 * Acknowledgements::
 * GNU Free Documentation License::
 * Indices::
 
 -- The Detailed Node Listing --
-
-Overview
-
-* Shared and implicit fallback values for presets::
-* Inherit the properties of another named preset::
 
 Installation
 
@@ -87,6 +82,11 @@ Sample configuration
 * Theme-agnostic hook for Emacs 29 or higher::
 * Theme-agnostic hook before Emacs 29::
 
+Overview
+
+* Shared and implicit fallback values for presets::
+* Inherit the properties of another named preset::
+
 Indices
 
 * Function index::
@@ -94,9 +94,259 @@ Indices
 * Concept index::
 
 
-File: fontaine.info,  Node: Overview,  Next: Installation,  Prev: Top,  Up: Top
+File: fontaine.info,  Node: Installation,  Next: Sample configuration,  Prev: Top,  Up: Top
 
-1 Overview
+1 Installation
+**************
+
+* Menu:
+
+* GNU ELPA package::
+* Manual installation::
+
+
+File: fontaine.info,  Node: GNU ELPA package,  Next: Manual installation,  Up: Installation
+
+1.1 GNU ELPA package
+====================
+
+The package is available as ‘fontaine’.  Simply do:
+
+     M-x package-refresh-contents
+     M-x package-install
+
+   And search for it.
+
+   GNU ELPA provides the latest stable release.  Those who prefer to
+follow the development process in order to report bugs or suggest
+changes, can use the version of the package from the GNU-devel ELPA
+archive.  Read:
+<https://protesilaos.com/codelog/2022-05-13-emacs-elpa-devel/>.
+
+
+File: fontaine.info,  Node: Manual installation,  Prev: GNU ELPA package,  Up: Installation
+
+1.2 Manual installation
+=======================
+
+Assuming your Emacs files are found in ‘~/.emacs.d/’, execute the
+following commands in a shell prompt:
+
+     cd ~/.emacs.d
+
+     # Create a directory for manually-installed packages
+     mkdir manual-packages
+
+     # Go to the new directory
+     cd manual-packages
+
+     # Clone this repo, naming it "fontaine"
+     git clone https://github.com/protesilaos/fontaine fontaine
+
+   Finally, in your ‘init.el’ (or equivalent) evaluate this:
+
+     ;; Make Elisp files in that directory available to the user.
+     (add-to-list 'load-path "~/.emacs.d/manual-packages/fontaine")
+
+   Everything is in place to set up the package.
+
+
+File: fontaine.info,  Node: Sample configuration,  Next: Overview,  Prev: Installation,  Up: Top
+
+2 Sample configuration
+**********************
+
+Remember to read the relevant doc strings.
+
+     (require 'fontaine)
+
+     (setq fontaine-latest-state-file
+           (locate-user-emacs-file "fontaine-latest-state.eld"))
+
+     ;; Aporetic is my highly customised build of Iosevka:
+     ;; <https://github.com/protesilaos/aporetic>.
+     (setq fontaine-presets
+           '((small
+              :default-family "Aporetic Serif Mono"
+              :default-height 80
+              :variable-pitch-family "Aporetic Sans")
+             (regular) ; like this it uses all the fallback values and is named `regular'
+             (medium
+              :default-weight semilight
+              :default-height 115
+              :bold-weight extrabold)
+             (large
+              :inherit medium
+              :default-height 150)
+             (presentation
+              :default-height 180)
+             (t
+              ;; I keep all properties for didactic purposes, but most can be
+              ;; omitted.  See the fontaine manual for the technicalities:
+              ;; <https://protesilaos.com/emacs/fontaine>.
+              :default-family "Aporetic Sans Mono"
+              :default-weight regular
+              :default-height 100
+
+              :fixed-pitch-family nil ; falls back to :default-family
+              :fixed-pitch-weight nil ; falls back to :default-weight
+              :fixed-pitch-height 1.0
+
+              :fixed-pitch-serif-family nil ; falls back to :default-family
+              :fixed-pitch-serif-weight nil ; falls back to :default-weight
+              :fixed-pitch-serif-height 1.0
+
+              :variable-pitch-family "Aporetic Serif"
+              :variable-pitch-weight nil
+              :variable-pitch-height 1.0
+
+              :mode-line-active-family nil ; falls back to :default-family
+              :mode-line-active-weight nil ; falls back to :default-weight
+              :mode-line-active-height 0.9
+
+              :mode-line-inactive-family nil ; falls back to :default-family
+              :mode-line-inactive-weight nil ; falls back to :default-weight
+              :mode-line-inactive-height 0.9
+
+              :header-line-family nil ; falls back to :default-family
+              :header-line-weight nil ; falls back to :default-weight
+              :header-line-height 0.9
+
+              :line-number-family nil ; falls back to :default-family
+              :line-number-weight nil ; falls back to :default-weight
+              :line-number-height 1.0
+
+              :tab-bar-family nil ; falls back to :default-family
+              :tab-bar-weight nil ; falls back to :default-weight
+              :tab-bar-height 1.0
+
+              :tab-line-family nil ; falls back to :default-family
+              :tab-line-weight nil ; falls back to :default-weight
+              :tab-line-height 1.0
+
+              :bold-family nil ; use whatever the underlying face has
+              :bold-weight bold
+
+              :italic-family nil
+              :italic-slant italic
+
+              :line-spacing nil)))
+
+     ;; Set the last preset or fall back to desired style from `fontaine-presets'
+     ;; (the `regular' in this case).
+     (fontaine-set-preset (or (fontaine-restore-latest-preset) 'regular))
+
+     ;; Persist the latest font preset when closing/starting Emacs and
+     ;; while switching between themes.
+     (fontaine-mode 1)
+
+     ;; fontaine does not define any key bindings.  This is just a sample that
+     ;; respects the key binding conventions.  Evaluate:
+     ;;
+     ;;     (info "(elisp) Key Binding Conventions")
+     (define-key global-map (kbd "C-c f") #'fontaine-set-preset)
+
+* Menu:
+
+* Persist font configurations on theme switch::
+* Persist frame size on non-auto tiling window managers::
+* Theme-agnostic hook for Emacs 29 or higher::
+* Theme-agnostic hook before Emacs 29::
+
+
+File: fontaine.info,  Node: Persist font configurations on theme switch,  Next: Persist frame size on non-auto tiling window managers,  Up: Sample configuration
+
+2.1 Persist font configurations on theme switch
+===============================================
+
+[ Since version ‘2.0.0’, there exists the ‘fontaine-mode’ which does
+this automatically.  The ‘fontaine-apply-current-preset’ is obsolete as
+of version ‘3.0.0’ because Fontaine is now implemented as a "theme" and
+thus does not get overwritten by other themes.  ]
+
+   Themes re-apply face definitions when they are loaded.  This is
+necessary to render the theme.  For certain faces, such as ‘bold’ and
+‘italic’, it means that their font family may be reset (depending on the
+particularities of the theme).
+
+   To avoid such a potential problem, we can arrange to restore the
+current font preset which was applied by ‘fontaine-set-preset’.
+Fontaine provides the command ‘fontaine-apply-current-preset’.  It can
+either be called interactively after loading a theme or be assigned to a
+hook that is ran at the post ‘load-theme’ phase.
+
+   • *note Theme-agnostic hook for Emacs 29 or higher::
+   • *note Theme-agnostic hook before Emacs 29::
+
+
+File: fontaine.info,  Node: Persist frame size on non-auto tiling window managers,  Next: Theme-agnostic hook for Emacs 29 or higher,  Prev: Persist font configurations on theme switch,  Up: Sample configuration
+
+2.2 Persist frame size on non-auto tiling window managers
+=========================================================
+
+[ Fontaine does this automatically as of 3.1.0-dev.  ]
+
+   If using a non-tiling window manager e.g.  GNOME/KDE, when a new
+preset is applied the frame may be resized in order to preserve the
+number of columns or lines it displays.  To disable this feature set
+‘frame-inhibit-implied-resize’ to ‘t’.
+
+     (setq frame-inhibit-implied-resize t)
+
+
+File: fontaine.info,  Node: Theme-agnostic hook for Emacs 29 or higher,  Next: Theme-agnostic hook before Emacs 29,  Prev: Persist frame size on non-auto tiling window managers,  Up: Sample configuration
+
+2.3 Theme-agnostic hook for Emacs 29 or higher
+==============================================
+
+[ Since version ‘2.0.0’, there exists the ‘fontaine-mode’ which does
+this automatically.  The ‘fontaine-apply-current-preset’ is obsolete as
+of version ‘3.0.0’ because Fontaine is now implemented as a "theme" and
+thus does not get overwritten by other themes.  ]
+
+   Emacs 29 provides the ‘enable-theme-functions’, which we can use to
+persist or restore a font preset thus (*note Persist font configurations
+on theme switch::):
+
+     (add-hook 'enable-theme-functions #'fontaine-apply-current-preset)
+
+
+File: fontaine.info,  Node: Theme-agnostic hook before Emacs 29,  Prev: Theme-agnostic hook for Emacs 29 or higher,  Up: Sample configuration
+
+2.4 Theme-agnostic hook before Emacs 29
+=======================================
+
+[ Since version ‘2.0.0’, there exists the ‘fontaine-mode’ which does
+this automatically.  The ‘fontaine-apply-current-preset’ is obsolete as
+of version ‘3.0.0’ because Fontaine is now implemented as a "theme" and
+thus does not get overwritten by other themes.  ]
+
+   For versions of Emacs before 29, there is no built-in theme-agnostic
+solution to persisting or restoring a font preset (*note Theme-agnostic
+hook for Emacs 29 or higher::).
+
+   Themes have to specify a hook that is called by their relevant
+commands at the post-theme-load phase.  This can also be done in a
+generic way:
+
+     ;; Set up the `after-enable-theme-hook'
+     (defvar after-enable-theme-hook nil
+       "Normal hook run after enabling a theme.")
+
+     (defun run-after-enable-theme-hook (&rest _args)
+       "Run `after-enable-theme-hook'."
+       (run-hooks 'after-enable-theme-hook))
+
+     (advice-add 'enable-theme :after #'run-after-enable-theme-hook)
+
+   And then simply use that hook:
+
+     (add-hook 'after-enable-theme-hook #'fontaine-apply-current-preset)
+
+
+File: fontaine.info,  Node: Overview,  Next: Acknowledgements,  Prev: Sample configuration,  Up: Top
+
+3 Overview
 **********
 
 Fontaine lets the user specify presets of font configurations and set
@@ -248,7 +498,7 @@ Are Irrelevant in Non-graphical Emacs (because that is actually true).
 
 File: fontaine.info,  Node: Shared and implicit fallback values for presets,  Next: Inherit the properties of another named preset,  Up: Overview
 
-1.1 Shared and implicit fallback values for presets
+3.1 Shared and implicit fallback values for presets
 ===================================================
 
 *note Inherit the properties of another named preset::.
@@ -482,7 +732,7 @@ they intend to change their values).  We then have this transformation:
 
 File: fontaine.info,  Node: Inherit the properties of another named preset,  Prev: Shared and implicit fallback values for presets,  Up: Overview
 
-1.2 Inherit the properties of another named preset
+3.2 Inherit the properties of another named preset
 ==================================================
 
 *note Shared and implicit fallback values for presets::.
@@ -533,257 +783,7 @@ inheritance.  If there is a compelling need for it, we can add it in
 future versions.
 
 
-File: fontaine.info,  Node: Installation,  Next: Sample configuration,  Prev: Overview,  Up: Top
-
-2 Installation
-**************
-
-* Menu:
-
-* GNU ELPA package::
-* Manual installation::
-
-
-File: fontaine.info,  Node: GNU ELPA package,  Next: Manual installation,  Up: Installation
-
-2.1 GNU ELPA package
-====================
-
-The package is available as ‘fontaine’.  Simply do:
-
-     M-x package-refresh-contents
-     M-x package-install
-
-   And search for it.
-
-   GNU ELPA provides the latest stable release.  Those who prefer to
-follow the development process in order to report bugs or suggest
-changes, can use the version of the package from the GNU-devel ELPA
-archive.  Read:
-<https://protesilaos.com/codelog/2022-05-13-emacs-elpa-devel/>.
-
-
-File: fontaine.info,  Node: Manual installation,  Prev: GNU ELPA package,  Up: Installation
-
-2.2 Manual installation
-=======================
-
-Assuming your Emacs files are found in ‘~/.emacs.d/’, execute the
-following commands in a shell prompt:
-
-     cd ~/.emacs.d
-
-     # Create a directory for manually-installed packages
-     mkdir manual-packages
-
-     # Go to the new directory
-     cd manual-packages
-
-     # Clone this repo, naming it "fontaine"
-     git clone https://github.com/protesilaos/fontaine fontaine
-
-   Finally, in your ‘init.el’ (or equivalent) evaluate this:
-
-     ;; Make Elisp files in that directory available to the user.
-     (add-to-list 'load-path "~/.emacs.d/manual-packages/fontaine")
-
-   Everything is in place to set up the package.
-
-
-File: fontaine.info,  Node: Sample configuration,  Next: Acknowledgements,  Prev: Installation,  Up: Top
-
-3 Sample configuration
-**********************
-
-Remember to read the relevant doc strings.
-
-     (require 'fontaine)
-
-     (setq fontaine-latest-state-file
-           (locate-user-emacs-file "fontaine-latest-state.eld"))
-
-     ;; Aporetic is my highly customised build of Iosevka:
-     ;; <https://github.com/protesilaos/aporetic>.
-     (setq fontaine-presets
-           '((small
-              :default-family "Aporetic Serif Mono"
-              :default-height 80
-              :variable-pitch-family "Aporetic Sans")
-             (regular) ; like this it uses all the fallback values and is named `regular'
-             (medium
-              :default-weight semilight
-              :default-height 115
-              :bold-weight extrabold)
-             (large
-              :inherit medium
-              :default-height 150)
-             (presentation
-              :default-height 180)
-             (t
-              ;; I keep all properties for didactic purposes, but most can be
-              ;; omitted.  See the fontaine manual for the technicalities:
-              ;; <https://protesilaos.com/emacs/fontaine>.
-              :default-family "Aporetic Sans Mono"
-              :default-weight regular
-              :default-height 100
-
-              :fixed-pitch-family nil ; falls back to :default-family
-              :fixed-pitch-weight nil ; falls back to :default-weight
-              :fixed-pitch-height 1.0
-
-              :fixed-pitch-serif-family nil ; falls back to :default-family
-              :fixed-pitch-serif-weight nil ; falls back to :default-weight
-              :fixed-pitch-serif-height 1.0
-
-              :variable-pitch-family "Aporetic Serif"
-              :variable-pitch-weight nil
-              :variable-pitch-height 1.0
-
-              :mode-line-active-family nil ; falls back to :default-family
-              :mode-line-active-weight nil ; falls back to :default-weight
-              :mode-line-active-height 0.9
-
-              :mode-line-inactive-family nil ; falls back to :default-family
-              :mode-line-inactive-weight nil ; falls back to :default-weight
-              :mode-line-inactive-height 0.9
-
-              :header-line-family nil ; falls back to :default-family
-              :header-line-weight nil ; falls back to :default-weight
-              :header-line-height 0.9
-
-              :line-number-family nil ; falls back to :default-family
-              :line-number-weight nil ; falls back to :default-weight
-              :line-number-height 0.9
-
-              :tab-bar-family nil ; falls back to :default-family
-              :tab-bar-weight nil ; falls back to :default-weight
-              :tab-bar-height 1.0
-
-              :tab-line-family nil ; falls back to :default-family
-              :tab-line-weight nil ; falls back to :default-weight
-              :tab-line-height 1.0
-
-              :bold-family nil ; use whatever the underlying face has
-              :bold-weight bold
-
-              :italic-family nil
-              :italic-slant italic
-
-              :line-spacing nil)))
-
-     ;; Set the last preset or fall back to desired style from `fontaine-presets'
-     ;; (the `regular' in this case).
-     (fontaine-set-preset (or (fontaine-restore-latest-preset) 'regular))
-
-     ;; Persist the latest font preset when closing/starting Emacs and
-     ;; while switching between themes.
-     (fontaine-mode 1)
-
-     ;; fontaine does not define any key bindings.  This is just a sample that
-     ;; respects the key binding conventions.  Evaluate:
-     ;;
-     ;;     (info "(elisp) Key Binding Conventions")
-     (define-key global-map (kbd "C-c f") #'fontaine-set-preset)
-
-* Menu:
-
-* Persist font configurations on theme switch::
-* Persist frame size on non-auto tiling window managers::
-* Theme-agnostic hook for Emacs 29 or higher::
-* Theme-agnostic hook before Emacs 29::
-
-
-File: fontaine.info,  Node: Persist font configurations on theme switch,  Next: Persist frame size on non-auto tiling window managers,  Up: Sample configuration
-
-3.1 Persist font configurations on theme switch
-===============================================
-
-[ Since version ‘2.0.0’, there exists the ‘fontaine-mode’ which does
-this automatically.  The ‘fontaine-apply-current-preset’ is obsolete as
-of version ‘3.0.0’ because Fontaine is now implemented as a "theme" and
-thus does not get overwritten by other themes.  ]
-
-   Themes re-apply face definitions when they are loaded.  This is
-necessary to render the theme.  For certain faces, such as ‘bold’ and
-‘italic’, it means that their font family may be reset (depending on the
-particularities of the theme).
-
-   To avoid such a potential problem, we can arrange to restore the
-current font preset which was applied by ‘fontaine-set-preset’.
-Fontaine provides the command ‘fontaine-apply-current-preset’.  It can
-either be called interactively after loading a theme or be assigned to a
-hook that is ran at the post ‘load-theme’ phase.
-
-   • *note Theme-agnostic hook for Emacs 29 or higher::
-   • *note Theme-agnostic hook before Emacs 29::
-
-
-File: fontaine.info,  Node: Persist frame size on non-auto tiling window managers,  Next: Theme-agnostic hook for Emacs 29 or higher,  Prev: Persist font configurations on theme switch,  Up: Sample configuration
-
-3.2 Persist frame size on non-auto tiling window managers
-=========================================================
-
-[ Fontaine does this automatically as of 3.1.0-dev.  ]
-
-   If using a non-tiling window manager e.g.  GNOME/KDE, when a new
-preset is applied the frame may be resized in order to preserve the
-number of columns or lines it displays.  To disable this feature set
-‘frame-inhibit-implied-resize’ to ‘t’.
-
-     (setq frame-inhibit-implied-resize t)
-
-
-File: fontaine.info,  Node: Theme-agnostic hook for Emacs 29 or higher,  Next: Theme-agnostic hook before Emacs 29,  Prev: Persist frame size on non-auto tiling window managers,  Up: Sample configuration
-
-3.3 Theme-agnostic hook for Emacs 29 or higher
-==============================================
-
-[ Since version ‘2.0.0’, there exists the ‘fontaine-mode’ which does
-this automatically.  The ‘fontaine-apply-current-preset’ is obsolete as
-of version ‘3.0.0’ because Fontaine is now implemented as a "theme" and
-thus does not get overwritten by other themes.  ]
-
-   Emacs 29 provides the ‘enable-theme-functions’, which we can use to
-persist or restore a font preset thus (*note Persist font configurations
-on theme switch::):
-
-     (add-hook 'enable-theme-functions #'fontaine-apply-current-preset)
-
-
-File: fontaine.info,  Node: Theme-agnostic hook before Emacs 29,  Prev: Theme-agnostic hook for Emacs 29 or higher,  Up: Sample configuration
-
-3.4 Theme-agnostic hook before Emacs 29
-=======================================
-
-[ Since version ‘2.0.0’, there exists the ‘fontaine-mode’ which does
-this automatically.  The ‘fontaine-apply-current-preset’ is obsolete as
-of version ‘3.0.0’ because Fontaine is now implemented as a "theme" and
-thus does not get overwritten by other themes.  ]
-
-   For versions of Emacs before 29, there is no built-in theme-agnostic
-solution to persisting or restoring a font preset (*note Theme-agnostic
-hook for Emacs 29 or higher::).
-
-   Themes have to specify a hook that is called by their relevant
-commands at the post-theme-load phase.  This can also be done in a
-generic way:
-
-     ;; Set up the `after-enable-theme-hook'
-     (defvar after-enable-theme-hook nil
-       "Normal hook run after enabling a theme.")
-
-     (defun run-after-enable-theme-hook (&rest _args)
-       "Run `after-enable-theme-hook'."
-       (run-hooks 'after-enable-theme-hook))
-
-     (advice-add 'enable-theme :after #'run-after-enable-theme-hook)
-
-   And then simply use that hook:
-
-     (add-hook 'after-enable-theme-hook #'fontaine-apply-current-preset)
-
-
-File: fontaine.info,  Node: Acknowledgements,  Next: GNU Free Documentation License,  Prev: Sample configuration,  Up: Top
+File: fontaine.info,  Node: Acknowledgements,  Next: GNU Free Documentation License,  Prev: Overview,  Up: Top
 
 4 Acknowledgements
 ******************
@@ -795,7 +795,7 @@ Author/maintainer
 
 Contributions to the code or manual
      Christopher League, Eli Zaretskii, Florent Teissier, Jorge Gomez,
-     Morgan Perry, Nicolas Venegas, Terry F.  Torrey.
+     Morgan Perry, Nicolas Venegas, Terry F.  Torrey, juh2.
 
 Ideas and user feedback
      Adam Porter (alphapapa), Ashlin Eldridge, Emily Hyland, Joe Higton,
@@ -1344,23 +1344,23 @@ B.3 Concept index
 
 Tag Table:
 Node: Top846
-Node: Overview3218
-Node: Shared and implicit fallback values for presets8162
-Node: Inherit the properties of another named preset16943
-Node: Installation19391
-Node: GNU ELPA package19577
-Node: Manual installation20139
-Node: Sample configuration20915
-Node: Persist font configurations on theme switch24869
-Node: Persist frame size on non-auto tiling window managers26108
-Node: Theme-agnostic hook for Emacs 29 or higher26793
-Node: Theme-agnostic hook before Emacs 2927617
-Node: Acknowledgements28903
-Node: GNU Free Documentation License29470
-Node: Indices54629
-Node: Function index54804
-Node: Variable index55399
-Node: Concept index55943
+Node: Installation3222
+Node: GNU ELPA package3403
+Node: Manual installation3965
+Node: Sample configuration4741
+Node: Persist font configurations on theme switch8687
+Node: Persist frame size on non-auto tiling window managers9926
+Node: Theme-agnostic hook for Emacs 29 or higher10611
+Node: Theme-agnostic hook before Emacs 2911435
+Node: Overview12721
+Node: Shared and implicit fallback values for presets17686
+Node: Inherit the properties of another named preset26467
+Node: Acknowledgements28915
+Node: GNU Free Documentation License29476
+Node: Indices54635
+Node: Function index54810
+Node: Variable index55405
+Node: Concept index55949
 
 End Tag Table
 
