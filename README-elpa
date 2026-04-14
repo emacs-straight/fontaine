@@ -123,7 +123,7 @@ Table of Contents
 3 Sample configuration
 ══════════════════════
 
-  Remember to read the relevant doc strings.
+  Remember to read the relevant docstrings.
 
   ┌────
   │ (require 'fontaine)
@@ -425,7 +425,7 @@ Table of Contents
   │   )
   └────
 
-  The doc string of `fontaine-presets' explains all properties in detail
+  The docstring of `fontaine-presets' explains all properties in detail
   and documents some important caveats or information about font
   settings in Emacs.
 

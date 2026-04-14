@@ -156,7 +156,7 @@ File: fontaine.info,  Node: Sample configuration,  Next: Overview,  Prev: Instal
 2 Sample configuration
 **********************
 
-Remember to read the relevant doc strings.
+Remember to read the relevant docstrings.
 
      (require 'fontaine)
 
@@ -450,9 +450,9 @@ property list.  It looks like this (check the default value of
        ;; More presets here
        )
 
-   The doc string of ‘fontaine-presets’ explains all properties in
-detail and documents some important caveats or information about font
-settings in Emacs.
+   The docstring of ‘fontaine-presets’ explains all properties in detail
+and documents some important caveats or information about font settings
+in Emacs.
 
    *note Shared and implicit fallback values for presets::.
 
@@ -1348,19 +1348,19 @@ Node: Installation3222
 Node: GNU ELPA package3403
 Node: Manual installation3965
 Node: Sample configuration4741
-Node: Persist font configurations on theme switch8687
-Node: Persist frame size on non-auto tiling window managers9926
-Node: Theme-agnostic hook for Emacs 29 or higher10611
-Node: Theme-agnostic hook before Emacs 2911435
-Node: Overview12721
-Node: Shared and implicit fallback values for presets17686
-Node: Inherit the properties of another named preset26467
-Node: Acknowledgements28915
-Node: GNU Free Documentation License29476
-Node: Indices54635
-Node: Function index54810
-Node: Variable index55405
-Node: Concept index55949
+Node: Persist font configurations on theme switch8686
+Node: Persist frame size on non-auto tiling window managers9925
+Node: Theme-agnostic hook for Emacs 29 or higher10610
+Node: Theme-agnostic hook before Emacs 2911434
+Node: Overview12720
+Node: Shared and implicit fallback values for presets17684
+Node: Inherit the properties of another named preset26465
+Node: Acknowledgements28913
+Node: GNU Free Documentation License29474
+Node: Indices54633
+Node: Function index54808
+Node: Variable index55403
+Node: Concept index55947
 
 End Tag Table
 
