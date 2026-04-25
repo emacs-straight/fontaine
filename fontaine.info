@@ -38,9 +38,9 @@ Copyright (C) 2022-2026 Free Software Foundation, Inc.
      (a) The FSF’s Back-Cover Text is: “You have the freedom to copy and
      modify this GNU manual.”
 
-   This manual, written by Protesilaos Stavrou, describes the
-customization options for ‘fontaine’ (or ‘fontaine.el’), and provides
-every other piece of information pertinent to it.
+   This manual, written by Protesilaos, describes the customization
+options for ‘fontaine’ (or ‘fontaine.el’), and provides every other
+piece of information pertinent to it.
 
    The documentation furnished herein corresponds to stable version
 3.0.0, released on 2025-02-20.  Any reference to a newer feature which
@@ -791,7 +791,7 @@ File: fontaine.info,  Node: Acknowledgements,  Next: GNU Free Documentation Lice
 Fontaine is meant to be a collective effort.  Every bit of help matters.
 
 Author/maintainer
-     Protesilaos Stavrou.
+     Protesilaos.
 
 Contributions to the code or manual
      Christopher League, Eli Zaretskii, Florent Teissier, Jorge Gomez,
@@ -1344,23 +1344,23 @@ B.3 Concept index
 
 Tag Table:
 Node: Top846
-Node: Installation3222
-Node: GNU ELPA package3403
-Node: Manual installation3965
-Node: Sample configuration4741
-Node: Persist font configurations on theme switch8686
-Node: Persist frame size on non-auto tiling window managers9925
-Node: Theme-agnostic hook for Emacs 29 or higher10610
-Node: Theme-agnostic hook before Emacs 2911434
-Node: Overview12720
-Node: Shared and implicit fallback values for presets17684
-Node: Inherit the properties of another named preset26465
-Node: Acknowledgements28913
-Node: GNU Free Documentation License29474
-Node: Indices54633
-Node: Function index54808
-Node: Variable index55403
-Node: Concept index55947
+Node: Installation3214
+Node: GNU ELPA package3395
+Node: Manual installation3957
+Node: Sample configuration4733
+Node: Persist font configurations on theme switch8678
+Node: Persist frame size on non-auto tiling window managers9917
+Node: Theme-agnostic hook for Emacs 29 or higher10602
+Node: Theme-agnostic hook before Emacs 2911426
+Node: Overview12712
+Node: Shared and implicit fallback values for presets17676
+Node: Inherit the properties of another named preset26457
+Node: Acknowledgements28905
+Node: GNU Free Documentation License29458
+Node: Indices54617
+Node: Function index54792
+Node: Variable index55387
+Node: Concept index55931
 
 End Tag Table
 

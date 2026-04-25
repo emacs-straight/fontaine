@@ -91,4 +91,7 @@ Quality-of-life refinements
     Ornaments, and Neat Typography Are Irrelevant in Non-graphical
     Emacs"). Thanks to Jorge Gomez for the patch in pull request 13:
     <https://github.com/protesilaos/fontaine/pull/13>. Further tweaks by
+    me.
+
+  • The `fontaine-toggle-preset' command will produce an error if it
   …  …
