@@ -13,7 +13,27 @@ the manual: <https://protesilaos.com/emacs/fontaine>.
 Table of Contents
 ─────────────────
 
+Version 3.1.0 on 2026-06-29
 Version 3.0.0 on 2025-02-20
+
+
+Version 3.1.0 on 2026-06-29
+═══════════════════════════
+
+  This is a small release that includes internal refinements as well as
+  two user-facing changes:
+
+  1. The user option `fontaine-presets' accepts an optional
+     `:line-spacing' entry, which corresponds to the `line-spacing'
+     variable. As of Emacs version 31, `line-spacing' can be bound to a
+     cons cell to set the space above and below. Fontaine now handles
+     this as intended.
+
+  2. By default, changing the font size has the effect of resizing the
+     frame. This is because of the original value of the variable
+     `frame-inhibit-implied-resize'. Fontaine is now designed to always
+     inhibit frame resizing, regardless of
+     `frame-inhibit-implied-resize'.
 
 
 Version 3.0.0 on 2025-02-20
@@ -79,19 +99,4 @@ Quality-of-life refinements
     (e.g. on Linux this is handled by fontconfig).
 
   • If Fontaine is instructed to load an invalid preset, it displays a
-    warning and does nothing else. Before, it would produce an error,
-    which could prevent Emacs from starting up normally if this were to
-    happen at startup. A warning is enough to inform the user of what is
-    happening.
-
-  • Same principle as above when Emacs is not ran in a graphical
-    interface. In text terminals, Fontaine cannot work because it is not
-    possible to have different font families, styles, and heights, than
-    those of the terminal (hence the backronym of FONTAINE "Fonts,
-    Ornaments, and Neat Typography Are Irrelevant in Non-graphical
-    Emacs"). Thanks to Jorge Gomez for the patch in pull request 13:
-    <https://github.com/protesilaos/fontaine/pull/13>. Further tweaks by
-    me.
-
-  • The `fontaine-toggle-preset' command will produce an error if it
   …  …
