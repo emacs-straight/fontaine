@@ -1,2 +1,2 @@
 ;; Generated package description from fontaine.el  -*- mode: lisp-data; no-byte-compile: t; lexical-binding:t -*-
-(define-package "fontaine" "3.1.0.0.20261016.1" "Set font configurations using presets" '((emacs "29.1")) :commit "b497b86ff0502715c15757716df75fee01e3cfd4" :authors '(("Protesilaos" . "info@protesilaos.com")) :maintainer '("Protesilaos" . "info@protesilaos.com") :url "https://github.com/protesilaos/fontaine")
+(define-package "fontaine" "3.1.0.0.20261224.2" "Set font configurations using presets" '((emacs "29.1")) :commit "a0ac0695ca9195219cc6232397d7ea034e6484b0" :authors '(("Protesilaos" . "info@protesilaos.com")) :maintainer '("Protesilaos" . "info@protesilaos.com") :url "https://github.com/protesilaos/fontaine")

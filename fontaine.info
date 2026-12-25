@@ -798,7 +798,7 @@ Contributions to the code or manual
 
 Ideas and user feedback
      Adam Porter (alphapapa), Ashlin Eldridge, Emily Hyland, Joe Higton,
-     Haruko, Ted Reed.
+     John T Haman, Haruko, Ted Reed.
 
 
 File: fontaine.info,  Node: GNU Free Documentation License,  Next: Indices,  Prev: Acknowledgements,  Up: Top
@@ -1356,11 +1356,11 @@ Node: Overview12656
 Node: Shared and implicit fallback values for presets17620
 Node: Inherit the properties of another named preset26401
 Node: Acknowledgements28849
-Node: GNU Free Documentation License29402
-Node: Indices54561
-Node: Function index54736
-Node: Variable index55331
-Node: Concept index55875
+Node: GNU Free Documentation License29416
+Node: Indices54575
+Node: Function index54750
+Node: Variable index55345
+Node: Concept index55889
 
 End Tag Table
 
